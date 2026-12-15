@@ -5,5 +5,11 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "gpo-skill.pwrusr.com",
+      "custom_domain": true
+    }
+  ]
 }
