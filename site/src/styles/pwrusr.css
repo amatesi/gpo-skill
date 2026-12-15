@@ -1,0 +1,233 @@
+/* Adapted from pwrusr-bs5 (pwrusr.com) — static Bootstrap 5.3 docs theme */
+:root {
+  --pwr-green-primary: #009933;
+  --pwr-green-dark: #537B17;
+  --pwr-green-accent: #8BC159;
+  --pwr-green-hover: #BCE67D;
+  --pwr-green-surface: #D7F0B2;
+  --pwr-teal: #1ABC9C;
+  --pwr-teal-hover: #16A085;
+  --pwr-surface-white: #FFFFFF;
+  --pwr-code-bg: #F5F5F5;
+  --pwr-border-subtle: #F6F6F6;
+  --pwr-border-muted: #CCCCCC;
+  --pwr-text-muted: #555555;
+  --pwr-text-body: #333333;
+  --pwr-footer-bg: #2F2F2F;
+
+  --pwr-font-body: "Segoe UI", "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --pwr-font-heading: Cambria, Georgia, Times, serif;
+  --pwr-font-mono: "Consolas", "Ubuntu Mono", "Courier New", monospace;
+}
+
+body {
+  font-family: var(--pwr-font-body);
+  color: var(--pwr-text-body);
+  border-top: 2px solid var(--pwr-green-accent);
+  background-color: var(--pwr-green-surface);
+  background-image: url("/img/carpet.png");
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--pwr-font-heading);
+}
+h1, h2, h3 {
+  font-weight: 300;
+}
+h1.page-title {
+  font-size: 2rem;
+  text-align: left;
+}
+h2, .h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--pwr-border-subtle);
+  padding: 0.5rem 0;
+  margin-top: 1.75rem;
+}
+h3 {
+  font-size: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+a {
+  color: var(--pwr-green-primary);
+  text-decoration: none;
+  transition: color 0.1s ease-in, background-color 0.1s ease-in;
+}
+a:hover, a:focus {
+  color: var(--pwr-green-dark);
+  text-decoration: underline;
+}
+
+/* Signature Green Navbar */
+.pwr-navbar {
+  background-color: var(--pwr-green-surface);
+  border-bottom: 1px solid var(--pwr-green-hover);
+  font-size: 1rem;
+}
+.pwr-navbar .navbar-brand {
+  color: var(--pwr-green-dark);
+  font-weight: 600;
+}
+.pwr-navbar .navbar-brand:hover,
+.pwr-navbar .navbar-brand:focus {
+  color: var(--pwr-green-primary);
+  text-decoration: none;
+}
+.pwr-navbar .nav-link {
+  color: var(--pwr-green-dark);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.25rem;
+}
+.pwr-navbar .nav-link:hover,
+.pwr-navbar .nav-link:focus {
+  color: var(--pwr-green-dark);
+  background-color: var(--pwr-green-hover);
+  text-decoration: none;
+}
+.pwr-navbar .nav-link.active {
+  color: var(--pwr-surface-white);
+  background-color: var(--pwr-green-primary);
+}
+.pwr-navbar .navbar-toggler {
+  border-color: var(--pwr-green-primary);
+}
+
+/* Signature Horizontal Green-to-Sage Gradient Header */
+.content-header {
+  min-height: 120px;
+  background: linear-gradient(to right, var(--pwr-green-primary), var(--pwr-green-surface));
+  color: var(--pwr-surface-white);
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+.content-header h1,
+.content-header p {
+  color: var(--pwr-surface-white);
+  margin-bottom: 0.25rem;
+}
+.content-header .lead {
+  font-size: 1.05rem;
+  opacity: 0.95;
+}
+
+/* Main White Content Surface */
+.pwr-main-surface {
+  background-color: var(--pwr-surface-white);
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Sidebar Navigation & CTA */
+.pwr-sidebar-nav .list-group-item {
+  border-color: var(--pwr-border-subtle);
+  color: var(--pwr-text-body);
+  font-size: 0.95rem;
+}
+.pwr-sidebar-nav .list-group-item:hover {
+  background-color: var(--pwr-green-surface);
+  color: var(--pwr-green-dark);
+  text-decoration: none;
+}
+.pwr-sidebar-nav .list-group-item.active {
+  background-color: var(--pwr-green-primary);
+  border-color: var(--pwr-green-primary);
+  color: var(--pwr-surface-white);
+}
+
+.pwr-cta-card {
+  border-top: 3px solid var(--pwr-green-primary);
+}
+
+.btn-pwr {
+  color: var(--pwr-surface-white);
+  background-color: var(--pwr-teal);
+  border: 1px solid var(--pwr-teal);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+}
+.btn-pwr:hover,
+.btn-pwr:focus {
+  color: var(--pwr-surface-white);
+  background-color: var(--pwr-teal-hover);
+  border-color: var(--pwr-teal-hover);
+  text-decoration: none;
+}
+
+/* Markdown Prose Enhancements */
+.pwr-prose table {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+  display: block;
+  overflow-x: auto;
+}
+.pwr-prose th,
+.pwr-prose td {
+  border: 1px solid #dee2e6;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+.pwr-prose thead th {
+  background-color: var(--pwr-green-surface);
+  color: var(--pwr-green-dark);
+  font-weight: 600;
+}
+.pwr-prose blockquote {
+  border-left: 4px solid var(--pwr-green-accent);
+  background-color: #f9fcf5;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  color: var(--pwr-text-muted);
+}
+.pwr-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.pwr-prose code {
+  font-family: var(--pwr-font-mono);
+  color: var(--pwr-footer-bg);
+  background-color: var(--pwr-code-bg);
+  border: 1px solid var(--pwr-border-muted);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.875em;
+}
+.pwr-prose pre {
+  background-color: var(--pwr-code-bg);
+  border: 1px solid var(--pwr-border-muted);
+  border-left: 4px solid var(--pwr-green-primary);
+  border-radius: 4px;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+}
+.pwr-prose pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.pwr-prose h1:first-child {
+  display: none;
+}
+
+/* Signature Almost-Black Footer */
+.sidebar-footer {
+  background-color: var(--pwr-footer-bg);
+  color: var(--pwr-surface-white);
+}
+.sidebar-footer a {
+  color: var(--pwr-green-surface);
+}
+.sidebar-footer a:hover {
+  color: var(--pwr-surface-white);
+}

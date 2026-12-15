@@ -1,0 +1,15 @@
+# Local workspace files
+*.code-workspace
+AGENTS.md
+Project_State.md
+
+# Astro / Cloudflare site build artifacts
+site/node_modules/
+site/dist/
+site/.astro/
+site/.wrangler/
+site/public/downloads/
+
+# OS metadata
+Thumbs.db
+.DS_Store

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadDoc } from '../lib/docs';
+
+const doc = loadDoc(
+  'evals/rubric.md',
+  'evals',
+  'Eval Rubric & Trap Benchmark',
+  '5-prompt trap suite comparing bare LLM output against gpo-skill.'
+);
+---
+
+<BaseLayout title={doc.title} subtitle={doc.subtitle} currentPath="/evals/" sourcePath={doc.sourcePath}>
+  <Fragment set:html={doc.html} />
+</BaseLayout>

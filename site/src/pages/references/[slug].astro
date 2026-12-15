@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadDoc, REFERENCE_SLUGS } from '../../lib/docs';
+
+export function getStaticPaths() {
+  return REFERENCE_SLUGS.map((ref) => ({
+    params: { slug: ref.slug },
+    props: { label: ref.label },
+  }));
+}
+
+const { slug } = Astro.params;
+const { label } = Astro.props;
+
+const doc = loadDoc(
+  `skills/gpo-skill/references/${slug}.md`,
+  slug!,
+  label,
+  `gpo-skill reference guide — ${label}.`
+);
+---
+
+<BaseLayout title={doc.title} subtitle={doc.subtitle} currentPath={`/references/${slug}/`} sourcePath={doc.sourcePath}>
+  <Fragment set:html={doc.html} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadDoc } from '../lib/docs';
+
+const doc = loadDoc(
+  'README.md',
+  'index',
+  'gpo-skill',
+  'Production-safe Active Directory Group Policy best practices for AI agents and sysadmins.'
+);
+---
+
+<BaseLayout title={doc.title} subtitle={doc.subtitle} currentPath="/" sourcePath={doc.sourcePath}>
+  <Fragment set:html={doc.html} />
+</BaseLayout>

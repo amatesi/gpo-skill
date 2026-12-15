@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadDoc } from '../lib/docs';
+
+const doc = loadDoc(
+  'skills/gpo-skill/SKILL.md',
+  'skill',
+  'gpo-skill — Skill Entrypoint',
+  'Core decision gates, mandatory guardrails, and routing table for AI coding agents.'
+);
+---
+
+<BaseLayout title={doc.title} subtitle={doc.subtitle} currentPath="/skill/" sourcePath={doc.sourcePath}>
+  <Fragment set:html={doc.html} />
+</BaseLayout>

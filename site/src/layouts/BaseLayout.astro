@@ -1,0 +1,150 @@
+---
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '../styles/pwrusr.css';
+import { SIDEBAR_NAV, GITHUB_REPO_URL } from '../lib/docs';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  currentPath: string;
+  sourcePath?: string;
+}
+
+const { title, subtitle = 'Production-safe Active Directory Group Policy Best Practices Agent Skill', currentPath, sourcePath } = Astro.props;
+const pageTitle = title === 'gpo-skill' ? 'gpo-skill — Active Directory Group Policy Best Practices' : `${title} — gpo-skill`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={subtitle} />
+    <link rel="canonical" href={`https://gpo-skill.pwrusr.com${currentPath}`} />
+  </head>
+  <body>
+    <header class="content-header">
+      <div class="container">
+        <h1 class="page-title">{title}</h1>
+        <p class="lead mb-0">{subtitle}</p>
+      </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg pwr-navbar" aria-label="Primary navigation">
+      <div class="container">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#pwrNav"
+          aria-controls="pwrNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="pwrNav">
+          <ul class="navbar-nav me-auto gap-1">
+            <li class="nav-item">
+              <a class={`nav-link ${currentPath === '/' ? 'active' : ''}`} href="/">Overview</a>
+            </li>
+            <li class="nav-item">
+              <a class={`nav-link ${currentPath === '/skill/' ? 'active' : ''}`} href="/skill/">SKILL.md</a>
+            </li>
+            <li class="nav-item">
+              <a class={`nav-link ${currentPath.startsWith('/references/') ? 'active' : ''}`} href="/references/design/">References</a>
+            </li>
+            <li class="nav-item">
+              <a class={`nav-link ${currentPath === '/evals/' ? 'active' : ''}`} href="/evals/">Evals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <div class="row g-4">
+        <article class="col-lg-8">
+          <div class="pwr-main-surface p-4 p-md-5 pwr-prose">
+            <slot />
+            {sourcePath && (
+              <hr class="mt-5" />
+              <p class="small text-muted mb-0">
+                Source: <a href={`${GITHUB_REPO_URL}/blob/main/${sourcePath}`} target="_blank" rel="noopener noreferrer"><code>{sourcePath}</code></a>
+              </p>
+            )}
+          </div>
+        </article>
+
+        <aside class="col-lg-4">
+          <div class="pwr-main-surface p-3 mb-4 pwr-cta-card">
+            <h2 class="h5 border-bottom pb-2 mb-2 mt-0">Download</h2>
+            <p class="small text-muted mb-3">
+              Ready-to-install skill archive (<code>SKILL.md</code>, 8 references, and IPv6 RA script) — extract directly into your agent skills folder.
+            </p>
+            <div class="d-grid gap-2">
+              <a href="/downloads/gpo-skill.zip" download class="btn btn-pwr">
+                Download gpo-skill.zip
+              </a>
+              <a href="/downloads/Disable-IPv6RouterDiscovery.ps1" download class="btn btn-outline-success btn-sm">
+                Disable-IPv6RouterDiscovery.ps1
+              </a>
+            </div>
+          </div>
+
+          <div class="pwr-main-surface p-3 mb-4">
+            <h2 class="h5 border-bottom pb-2 mb-2 mt-0">Documentation</h2>
+            <div class="list-group list-group-flush pwr-sidebar-nav">
+              {SIDEBAR_NAV.map((item) => (
+                <a
+                  href={item.href}
+                  class={`list-group-item list-group-item-action ${currentPath === item.href ? 'active' : ''}`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="pwr-main-surface p-3">
+            <h2 class="h5 border-bottom pb-2 mb-2 mt-0">Support &amp; Services</h2>
+            <p class="small text-muted mb-3">
+              <code>gpo-skill</code> is MIT-licensed and open-source. Need an AD / GPO / Intune health review or want to support maintenance?
+            </p>
+            <div class="d-grid gap-2">
+              <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
+                Star / Clone on GitHub
+              </a>
+              <a href="https://pwrusr.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
+                More sysadmin guides on pwrusr.com
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="sidebar-footer py-4 mt-auto">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+        <div>
+          <strong>gpo-skill</strong> — Active Directory Group Policy Best Practices &middot; Part of <a href="https://pwrusr.com" target="_blank" rel="noopener noreferrer">pwrusr.com</a>
+        </div>
+        <div>
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+          &middot;
+          <a href="/evals/">Eval Rubric</a>
+          &middot;
+          <a href="/sitemap-index.xml">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+    </script>
+  </body>
+</html>

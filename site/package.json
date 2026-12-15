@@ -1,0 +1,19 @@
+{
+  "name": "gpo-skill-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build-downloads.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/build-downloads.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.7.0",
+    "bootstrap": "^5.3.3",
+    "marked": "^15.0.7"
+  }
+}
